@@ -39,6 +39,15 @@
   }
 
   /* ---------- home ---------- */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function ord(num) {
+    var n = String(num).replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+    return parseInt(n, 10) || 99;
+  }
+  function sortedChapters() {
+    return DATA.chapters.slice().sort(function (a, b) { return ord(a.num) - ord(b.num); });
+  }
+
   function renderHome() {
     var tricks = allTricks();
     var done = tricks.filter(function (t) { return read[t.id]; }).length;
@@ -49,7 +58,7 @@
 
     var host = $("chapters");
     host.innerHTML = "";
-    DATA.chapters.forEach(function (c) {
+    sortedChapters().forEach(function (c) {
       var b = document.createElement("button");
       b.className = "chapter";
       var badge = c.status === "live"
