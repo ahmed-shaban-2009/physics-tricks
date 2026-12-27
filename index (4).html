@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تركات الفيزيا — تالتة ثانوي</title>
+<meta name="description" content="أهم تركات الفيزيا لتالتة ثانوي، باب باب: التركة، امتى تستخدمها، مثال محلول، والغلطة الشائعة، وبعد كل باب امتحان.">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#14212b; --muted:#5d6b76;
+  --accent:#0f6b5f; --accent-soft:#e6f2ef; --warn:#8a4b00; --warn-soft:#fdf1e3;
+  --bad:#b3261e; --bad-soft:#fdecea; --line:#e2e7ec; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px;
+  background:var(--accent); color:#fff; padding:10px 14px; box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+.topbar h1{font-size:19px; margin:0; font-weight:700}
+.topbar p{margin:0; font-size:12px; opacity:.85}
+.back{
+  background:rgba(255,255,255,.16); color:#fff; border:0; border-radius:12px;
+  font-size:20px; width:40px; height:40px; flex:0 0 40px; cursor:pointer;
+}
+main{max-width:760px; margin:0 auto; padding:14px 12px 60px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 14px; margin:0 0 12px}
+h2{font-size:19px; margin:0 0 6px}
+h3{font-size:17px; margin:0 0 8px}
+p{margin:0 0 8px}
+.muted{color:var(--muted); font-size:14px}
+.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.grow{flex:1 1 auto; min-width:0}
+.chapter{
+  display:block; width:100%; text-align:right; cursor:pointer;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px; margin:0 0 10px; font:inherit; color:inherit;
+}
+.chapter:disabled{opacity:.62; cursor:default}
+.chapter .num{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:34px; height:34px; border-radius:10px; background:var(--accent-soft);
+  color:var(--accent); font-weight:700; font-size:15px; margin-inline-end:10px;
+}
+.chapter .badge{font-size:12px; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.chapter .badge.soon{background:#eef1f4; color:#63707b}
+.progress{height:9px; background:#e9edf1; border-radius:99px; overflow:hidden; margin:8px 0 4px}
+.progress > i{display:block; height:100%; background:var(--accent); width:0%}
+.trick{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin:0 0 12px}
+.trick .head{display:flex; gap:10px; align-items:flex-start}
+.trick .idx{
+  flex:0 0 30px; height:30px; border-radius:9px; background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+}
+.rule{
+  background:var(--accent-soft); border:1px solid #cfe4de; border-radius:12px;
+  padding:10px 12px; margin:10px 0; font-size:16px;
+}
+.f{display:block; direction:ltr; text-align:center; font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:16px; margin:6px 0; unicode-bidi:isolate}
+.when{font-size:15px}
+.when b, .ex b, .mis b{color:var(--accent)}
+.ex{background:#f8fafb; border:1px dashed var(--line); border-radius:12px; padding:10px 12px; margin:10px 0}
+.ex ol{margin:6px 0 0; padding-inline-start:20px}
+.ex ol li{margin:2px 0}
+.ans{font-weight:700; color:var(--accent)}
+.mis{background:var(--warn-soft); border-radius:12px; padding:10px 12px; margin:10px 0; font-size:15px; color:#5d3a00}
+.check{margin-top:8px}
+.check button{
+  background:#fff; border:1px solid var(--accent); color:var(--accent); border-radius:10px;
+  padding:6px 12px; font:inherit; font-size:14px; cursor:pointer;
+}
+.check .a{display:none; margin-top:8px; background:#eef7f5; border-radius:10px; padding:8px 10px; font-size:15px}
+.check.open .a{display:block}
+input[type=search]{
+  width:100%; padding:11px 13px; border-radius:12px; border:1px solid var(--line);
+  font:inherit; background:#fff; margin:0 0 12px;
+}
+.cta{
+  display:block; width:100%; padding:14px; border:0; border-radius:14px; background:var(--accent);
+  color:#fff; font:inherit; font-weight:700; font-size:17px; cursor:pointer; margin:6px 0 14px;
+}
+.cta.ghost{background:#fff; color:var(--accent); border:1px solid var(--accent)}
+.opt{
+  display:block; width:100%; text-align:right; font:inherit; background:#fff; color:inherit;
+  border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:0 0 8px; cursor:pointer;
+}
+.opt.right{border-color:#0f6b5f; background:#e9f6f2}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt:disabled{cursor:default; opacity:1}
+.why{border-radius:12px; padding:10px 12px; margin:6px 0 12px; font-size:15px; background:#f3f6f8}
+.why.ok{background:#e9f6f2}
+.why.no{background:var(--bad-soft)}
+.score{font-size:26px; font-weight:800; color:var(--accent); margin:4px 0}
+.miss{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 8px; font-size:15px}
+.link{background:none; border:0; color:var(--accent); font:inherit; padding:0; cursor:pointer; text-decoration:underline}
+footer{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--muted); font-size:12.5px; text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="back" id="backBtn" aria-label="رجوع" hidden>&#8594;</button>
+  <div class="grow">
+    <h1>تركات الفيزيا</h1>
+    <p id="crumb">تالتة ثانوي · يا هندسة</p>
+  </div>
+</header>
+
+<main>
+  <section id="view-home">
+    <div class="card">
+      <div class="row"><div class="grow">
+        <h2>ابدأ من بابك</h2>
+        <p class="muted" id="homeSub">كل تركة فيها: القاعدة، امتى تستخدمها، مثال محلول، والغلطة اللي بتضيّع الدرجة.</p>
+      </div></div>
+      <div class="progress"><i id="homeBar"></i></div>
+      <p class="muted" id="homeProgress">لسه ما بدأتش.</p>
+    </div>
+    <div id="chapters"></div>
+  </section>
+
+  <section id="view-chapter" hidden>
+    <div class="card">
+      <h2 id="chTitle"></h2>
+      <p class="muted" id="chSub"></p>
+      <div class="progress"><i id="chBar"></i></div>
+      <p class="muted" id="chProgress"></p>
+    </div>
+    <input type="search" id="search" placeholder="دوّر على تركة أو قانون…" autocomplete="off">
+    <div id="tricks"></div>
+    <button class="cta" id="startQuiz">اختبر نفسك في الباب</button>
+  </section>
+
+  <section id="view-quiz" hidden>
+    <div id="quiz"></div>
+  </section>
+</main>
+
+<footer>
+  المحتوى مكتوب ليك مخصوص على منهج تالتة ثانوي. لو حاسس إن تركة فيها لبس، قول لي وأنا أظبطها.
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
