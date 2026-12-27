@@ -54,7 +54,7 @@
     bar($("homeBar"), done, tricks.length);
     $("homeProgress").textContent = done
       ? "خلصت " + done + " من " + tricks.length + " تركة."
-      : "لسه ما بدأتش — افتح الباب التاني وابدأ من أول تركة.";
+      : "لسه ما بدأتش — افتح أي باب وابدأ من أول تركة.";
 
     var host = $("chapters");
     host.innerHTML = "";
