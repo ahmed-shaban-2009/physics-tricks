@@ -155,15 +155,32 @@
   }
 
   /* ---------- quiz ---------- */
+  function shuffle(a) {
+    for (var j = a.length - 1; j > 0; j--) {
+      var t = Math.floor(Math.random() * (j + 1));
+      var tmp = a[j]; a[j] = a[t]; a[t] = tmp;
+    }
+    return a;
+  }
+
+  /* options are shuffled on every attempt, so a chapter whose data happens to
+     keep the right answer first cannot be aced by always picking أ */
+  function optionOrder(q) {
+    var idx = [];
+    for (var k = 0; k < q.opts.length; k++) idx.push(k);
+    return shuffle(idx);
+  }
+
   function renderQuiz(ch) {
-    quizState = { ch: ch, i: 0, answers: [], answered: false };
+    quizState = { ch: ch, i: 0, answers: [], answered: false, order: ch.quiz.map(optionOrder) };
     drawQuestion();
   }
 
   function drawQuestion() {
     var ch = quizState.ch, i = quizState.i, item = ch.quiz[i], host = $("quiz");
-    var opts = item.opts.map(function (o, k) {
-      return '<button type="button" class="opt" data-opt="' + k + '"><span class="k">' + LETTERS[k] + "</span><span dir=\"auto\">" + esc(o) + "</span></button>";
+    var ord = quizState.order[i];
+    var opts = ord.map(function (k, pos) {
+      return '<button type="button" class="opt" data-opt="' + k + '"><span class="k">' + LETTERS[pos] + "</span><span dir=\"auto\">" + esc(item.opts[k]) + "</span></button>";
     }).join("");
     host.innerHTML =
       '<div class="card"><div class="qhead"><span class="num">سؤال ' + (i + 1) + " من " + ch.quiz.length + '</span></div>' +

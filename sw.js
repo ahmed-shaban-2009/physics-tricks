@@ -1,4 +1,4 @@
-const CACHE = "tp-v4";
+const CACHE = "tp-v5";
 const ASSETS = ["./", "./index.html", "./app.js", "./data.js", "./figures.js", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
