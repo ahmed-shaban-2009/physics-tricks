@@ -3,111 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>تركات الفيزيا — تالتة ثانوي</title>
-<meta name="description" content="أهم تركات الفيزيا لتالتة ثانوي، باب باب: التركة، امتى تستخدمها، مثال محلول، والغلطة الشائعة، وبعد كل باب امتحان.">
-<meta name="theme-color" content="#0f3d3e">
+<meta name="description" content="أهم تركات الفيزيا لتالتة ثانوي، باب باب: التركة، امتى تستخدمها، مثال محلول، رسم يوضحها، والغلطة الشائعة، وبعد كل باب امتحان.">
+<meta name="theme-color" content="#0b5c50" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1215" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{
-  --bg:#f4f6f8; --card:#ffffff; --ink:#14212b; --muted:#5d6b76;
-  --accent:#0f6b5f; --accent-soft:#e6f2ef; --warn:#8a4b00; --warn-soft:#fdf1e3;
-  --bad:#b3261e; --bad-soft:#fdecea; --line:#e2e7ec; --radius:16px;
+  color-scheme: light;
+  --bg:#f4f6f7; --surface:#ffffff; --surface-2:#f8fafb;
+  --ink:#0f1b21; --muted:#5c6d76; --line:#e2e8ea;
+  --brand:#0e6b5c; --brand-deep:#0a4a41; --brand-soft:#e8f3f0;
+  --accent:#c97a15; --accent-soft:#fdf2e2;
+  --bad:#b3261e; --bad-soft:#fdecea; --ok:#0e6b5c; --ok-soft:#e8f3f0;
+  --shadow:0 1px 2px rgba(15,27,33,.05), 0 6px 18px rgba(15,27,33,.05);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0b1013; --surface:#141d21; --surface-2:#101a1e;
+    --ink:#e9f0f2; --muted:#93a5ad; --line:#233138;
+    --brand:#3ec6a8; --brand-deep:#0d2b27; --brand-soft:#12302b;
+    --accent:#f0b062; --accent-soft:#2c2318;
+    --bad:#f2867c; --bad-soft:#2e1a18; --ok:#3ec6a8; --ok-soft:#12302b;
+    --shadow:none;
+  }
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;background:var(--bg)}
 body{
-  background:var(--bg); color:var(--ink);
+  color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
-  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+  font-size:16.5px; line-height:1.7; -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
 }
-.topbar{
-  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px;
-  background:var(--accent); color:#fff; padding:10px 14px; box-shadow:0 2px 10px rgba(0,0,0,.12);
+.appbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; color:#fff;
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
 }
-.topbar h1{font-size:19px; margin:0; font-weight:700}
-.topbar p{margin:0; font-size:12px; opacity:.85}
-.back{
-  background:rgba(255,255,255,.16); color:#fff; border:0; border-radius:12px;
-  font-size:20px; width:40px; height:40px; flex:0 0 40px; cursor:pointer;
+@media (prefers-color-scheme: dark){ .appbar{background:linear-gradient(135deg,#0d2b27,#155048)} }
+.appbar .mark{flex:0 0 34px; height:34px}
+.appbar h1{font-size:17.5px; margin:0; font-weight:800; letter-spacing:.2px}
+.appbar p{margin:0; font-size:11.5px; opacity:.86}
+.appbar .grow{flex:1 1 auto; min-width:0}
+.iconbtn{
+  flex:0 0 38px; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.14); color:#fff; font-size:19px; line-height:1; cursor:pointer;
 }
-main{max-width:760px; margin:0 auto; padding:14px 12px 60px}
-.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 14px; margin:0 0 12px}
-h2{font-size:19px; margin:0 0 6px}
-h3{font-size:17px; margin:0 0 8px}
+main{max-width:780px; margin:0 auto; padding:14px 12px 40px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:15px; margin:0 0 12px; box-shadow:var(--shadow)}
+h2{font-size:18.5px; margin:0 0 6px; font-weight:800; letter-spacing:.1px}
+h3{font-size:16.5px; margin:0; font-weight:700; line-height:1.55}
 p{margin:0 0 8px}
-.muted{color:var(--muted); font-size:14px}
+.muted{color:var(--muted); font-size:13.5px}
 .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
 .grow{flex:1 1 auto; min-width:0}
+.hero{position:relative; overflow:hidden}
+.hero h2{font-size:20px}
+.hero .kpis{display:flex; gap:8px; margin:10px 0 2px; flex-wrap:wrap}
+.kpi{background:var(--brand-soft); color:var(--brand); border-radius:12px; padding:6px 11px; font-size:13px; font-weight:700}
+@media (prefers-color-scheme: dark){ .kpi{background:var(--brand-soft); color:var(--brand)} }
+.bar{height:9px; background:var(--line); border-radius:99px; overflow:hidden; margin:10px 0 6px}
+.bar > i{display:block; height:100%; border-radius:99px; background:var(--brand); width:0%}
 .chapter{
-  display:block; width:100%; text-align:right; cursor:pointer;
-  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-  padding:14px; margin:0 0 10px; font:inherit; color:inherit;
+  position:relative; display:block; width:100%; text-align:right; cursor:pointer; font:inherit; color:inherit;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 15px; margin:0 0 11px; box-shadow:var(--shadow);
 }
-.chapter:disabled{opacity:.62; cursor:default}
-.chapter .num{
-  display:inline-flex; align-items:center; justify-content:center;
-  min-width:34px; height:34px; border-radius:10px; background:var(--accent-soft);
-  color:var(--accent); font-weight:700; font-size:15px; margin-inline-end:10px;
+.chapter:active{transform:scale(.995)}
+.chapter .top{display:flex; align-items:flex-start; gap:11px}
+.chapter .chip{
+  flex:0 0 42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background:var(--brand-soft); color:var(--brand); font-weight:800; font-size:17px;
 }
-.chapter .badge{font-size:12px; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
-.chapter .badge.soon{background:#eef1f4; color:#63707b}
-.progress{height:9px; background:#e9edf1; border-radius:99px; overflow:hidden; margin:8px 0 4px}
-.progress > i{display:block; height:100%; background:var(--accent); width:0%}
-.trick{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin:0 0 12px}
-.trick .head{display:flex; gap:10px; align-items:flex-start}
+.chapter .ico{flex:0 0 36px; height:36px; border-radius:12px; background:var(--brand-soft); color:var(--brand); display:flex; align-items:center; justify-content:center; align-self:center}
+.chapter .ico svg{width:20px; height:20px; display:block}
+.chapter .meta{display:flex; gap:8px; align-items:center; margin-top:9px; flex-wrap:wrap}
+.pill{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand)}
+.pill.soon{background:var(--line); color:var(--muted)}
+.pill.warn{background:var(--accent-soft); color:var(--accent)}
+.chapter .bar{margin:9px 0 0}
+.trick{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:15px; margin:0 0 13px; box-shadow:var(--shadow)}
+.trick .head{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
 .trick .idx{
-  flex:0 0 30px; height:30px; border-radius:9px; background:var(--accent); color:#fff;
-  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+  flex:0 0 30px; height:30px; border-radius:10px; background:var(--brand); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800;
 }
-.rule{
-  background:var(--accent-soft); border:1px solid #cfe4de; border-radius:12px;
-  padding:10px 12px; margin:10px 0; font-size:16px;
+.fig{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:10px 8px 6px; margin:0 0 12px}
+.fig svg{width:100%; height:auto; display:block}
+.fig .cap{font-size:11.5px; color:var(--muted); text-align:center; margin:4px 0 2px}
+.fig .stroke{fill:none; stroke:var(--ink); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.fig .thin{stroke-width:1.4}
+.fig .dash{stroke-dasharray:5 4}
+.fig .brand{stroke:var(--brand)}
+.fig .accent{stroke:var(--accent)}
+.fig .bad{stroke:var(--bad)}
+.fig .fill-brand{fill:var(--brand); stroke:none}
+.fig .fill-accent{fill:var(--accent); stroke:none}
+.fig .fill-ink{fill:var(--ink); stroke:none}
+.fig .fill-soft{fill:var(--brand-soft); stroke:none}
+.fig text{font-family:inherit; font-size:12px; font-weight:700; fill:var(--ink)}
+.fig text.sm{font-size:10.5px; font-weight:600; fill:var(--muted)}
+.fig text.lbl{font-size:12.5px; font-weight:800}
+.rule{background:var(--brand-soft); border:1px solid transparent; border-radius:14px; padding:11px 13px; margin:0 0 11px}
+.rule .f{display:block; direction:ltr; text-align:center; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:16.5px; margin:7px 0 3px; unicode-bidi:isolate; color:var(--brand)}
+@media (prefers-color-scheme: dark){ .rule .f{color:var(--brand)} }
+.when{font-size:15.5px; margin:0 0 10px}
+.when b, .ex b, .mis b, .q b{color:var(--brand); font-weight:800}
+@media (prefers-color-scheme: dark){ .when b,.ex b,.mis b,.q b{color:var(--brand)} }
+.ex{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:11px 13px; margin:0 0 11px}
+.ex ol{margin:7px 0 0; padding-inline-start:20px}
+.ex ol li{margin:3px 0}
+.ans{margin:7px 0 0; font-weight:800; color:var(--brand)}
+@media (prefers-color-scheme: dark){ .ans{color:var(--brand)} }
+.mis{background:var(--accent-soft); border-radius:14px; padding:11px 13px; margin:0 0 11px; font-size:15px}
+.q{background:var(--surface-2); border:1px dashed var(--line); border-radius:14px; padding:11px 13px; margin:0 0 11px}
+.q button{
+  margin-top:8px; background:var(--surface); border:1px solid var(--brand); color:var(--brand);
+  border-radius:11px; padding:7px 13px; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
 }
-.f{display:block; direction:ltr; text-align:center; font-family:ui-monospace,Menlo,Consolas,monospace;
-  font-size:16px; margin:6px 0; unicode-bidi:isolate}
-.when{font-size:15px}
-.when b, .ex b, .mis b{color:var(--accent)}
-.ex{background:#f8fafb; border:1px dashed var(--line); border-radius:12px; padding:10px 12px; margin:10px 0}
-.ex ol{margin:6px 0 0; padding-inline-start:20px}
-.ex ol li{margin:2px 0}
-.ans{font-weight:700; color:var(--accent)}
-.mis{background:var(--warn-soft); border-radius:12px; padding:10px 12px; margin:10px 0; font-size:15px; color:#5d3a00}
-.check{margin-top:8px}
-.check button{
-  background:#fff; border:1px solid var(--accent); color:var(--accent); border-radius:10px;
-  padding:6px 12px; font:inherit; font-size:14px; cursor:pointer;
+.q .a{display:none; margin-top:9px; font-weight:700}
+.q.open .a{display:block}
+.markbtn{
+  width:100%; padding:10px 12px; border-radius:12px; font:inherit; font-size:14.5px; font-weight:700; cursor:pointer;
+  background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
 }
-.check .a{display:none; margin-top:8px; background:#eef7f5; border-radius:10px; padding:8px 10px; font-size:15px}
-.check.open .a{display:block}
+.markbtn.on{background:var(--brand-soft); border-color:transparent; color:var(--brand)}
+@media (prefers-color-scheme: dark){ .markbtn.on{color:var(--brand)} }
+.searchwrap{position:relative; margin:0 0 12px}
+.searchwrap svg{position:absolute; inset-inline-start:12px; top:11px; width:18px; height:18px; opacity:.55}
 input[type=search]{
-  width:100%; padding:11px 13px; border-radius:12px; border:1px solid var(--line);
-  font:inherit; background:#fff; margin:0 0 12px;
+  width:100%; padding:12px 14px; padding-inline-start:40px; border-radius:14px; border:1px solid var(--line);
+  font:inherit; font-size:15px; background:var(--surface); color:var(--ink);
 }
+input[type=search]::placeholder{color:var(--muted)}
 .cta{
-  display:block; width:100%; padding:14px; border:0; border-radius:14px; background:var(--accent);
-  color:#fff; font:inherit; font-weight:700; font-size:17px; cursor:pointer; margin:6px 0 14px;
+  display:block; width:100%; padding:15px; border:0; border-radius:15px; font:inherit; font-weight:800; font-size:17px;
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand)); color:#fff; cursor:pointer; margin:6px 0 14px;
+  box-shadow:0 8px 20px rgba(14,107,92,.22);
 }
-.cta.ghost{background:#fff; color:var(--accent); border:1px solid var(--accent)}
+@media (prefers-color-scheme: dark){ .cta{background:linear-gradient(135deg,#155048,#3ec6a8); color:#08211d; box-shadow:none} }
+.cta.ghost{background:var(--surface); color:var(--brand); border:1px solid var(--brand); box-shadow:none}
+.qhead{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 10px}
+.qhead .num{font-weight:800; font-size:15px; color:var(--muted)}
 .opt{
-  display:block; width:100%; text-align:right; font:inherit; background:#fff; color:inherit;
-  border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:0 0 8px; cursor:pointer;
+  display:flex; align-items:center; gap:12px; width:100%; text-align:right; font:inherit; font-size:16px;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:13px;
+  padding:12px 13px; margin:0 0 9px; cursor:pointer;
 }
-.opt.right{border-color:#0f6b5f; background:#e9f6f2}
+.opt .k{
+  line-height:1;
+  flex:0 0 30px; height:30px; border-radius:10px; background:var(--brand-soft); border:1px solid transparent;
+  display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:var(--brand);
+}
+.opt.right{border-color:var(--ok); background:var(--ok-soft)}
+.opt.right .k{background:var(--ok); color:#fff; border-color:transparent}
 .opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
-.opt:disabled{cursor:default; opacity:1}
-.why{border-radius:12px; padding:10px 12px; margin:6px 0 12px; font-size:15px; background:#f3f6f8}
-.why.ok{background:#e9f6f2}
-.why.no{background:var(--bad-soft)}
-.score{font-size:26px; font-weight:800; color:var(--accent); margin:4px 0}
-.miss{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 8px; font-size:15px}
-.link{background:none; border:0; color:var(--accent); font:inherit; padding:0; cursor:pointer; text-decoration:underline}
-footer{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--muted); font-size:12.5px; text-align:center}
+.opt.wrong .k{background:var(--bad); color:#fff; border-color:transparent}
+.opt:disabled{cursor:default}
+.why{border-radius:13px; padding:11px 13px; margin:4px 0 11px; font-size:15px; background:var(--surface-2); border:1px solid var(--line)}
+.why.ok{background:var(--ok-soft); border-color:transparent}
+.why.no{background:var(--bad-soft); border-color:transparent}
+.score{display:flex; align-items:center; gap:14px; margin:6px 0 10px}
+.score .ring{flex:0 0 74px; height:74px}
+.score .big{font-size:30px; font-weight:800; line-height:1}
+.miss{background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:11px 13px; margin:0 0 9px; font-size:15px}
+.link{background:none; border:0; color:var(--brand); font:inherit; font-weight:700; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+@media (prefers-color-scheme: dark){ .link{color:var(--brand)} }
+footer{max-width:780px; margin:0 auto; padding:0 14px 30px; color:var(--muted); font-size:12px; text-align:center}
+@media (max-width:400px){
+  body{font-size:16px}
+  .appbar h1{font-size:16.5px}
+  .card,.trick{padding:13px}
+  h2{font-size:17.5px}
+}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <button class="back" id="backBtn" aria-label="رجوع" hidden>&#8594;</button>
+<header class="appbar">
+  <button class="iconbtn" id="backBtn" aria-label="رجوع" hidden>&#8594;</button>
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.8" transform="rotate(-28 20 20)"/>
+    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.8" transform="rotate(28 20 20)"/>
+    <circle cx="20" cy="20" r="3.1" fill="#f0b062"/>
+  </svg>
   <div class="grow">
     <h1>تركات الفيزيا</h1>
     <p id="crumb">تالتة ثانوي · يا هندسة</p>
@@ -116,12 +200,11 @@ footer{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--muted); 
 
 <main>
   <section id="view-home">
-    <div class="card">
-      <div class="row"><div class="grow">
-        <h2>ابدأ من بابك</h2>
-        <p class="muted" id="homeSub">كل تركة فيها: القاعدة، امتى تستخدمها، مثال محلول، والغلطة اللي بتضيّع الدرجة.</p>
-      </div></div>
-      <div class="progress"><i id="homeBar"></i></div>
+    <div class="card hero">
+      <h2>كل تركة، مرسومة وقصيرة</h2>
+      <p class="muted">القاعدة، امتى تستخدمها، مثال محلول، رسم يوضّح الفكرة، والغلطة اللي بتضيّع الدرجة.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="bar"><i id="homeBar"></i></div>
       <p class="muted" id="homeProgress">لسه ما بدأتش.</p>
     </div>
     <div id="chapters"></div>
@@ -131,10 +214,13 @@ footer{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--muted); 
     <div class="card">
       <h2 id="chTitle"></h2>
       <p class="muted" id="chSub"></p>
-      <div class="progress"><i id="chBar"></i></div>
+      <div class="bar"><i id="chBar"></i></div>
       <p class="muted" id="chProgress"></p>
     </div>
-    <input type="search" id="search" placeholder="دوّر على تركة أو قانون…" autocomplete="off">
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="search" placeholder="دوّر على تركة أو قانون…" autocomplete="off">
+    </div>
     <div id="tricks"></div>
     <button class="cta" id="startQuiz">اختبر نفسك في الباب</button>
   </section>
@@ -149,6 +235,7 @@ footer{max-width:760px; margin:0 auto; padding:0 12px 30px; color:var(--muted); 
 </footer>
 
 <script src="data.js"></script>
+<script src="figures.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
